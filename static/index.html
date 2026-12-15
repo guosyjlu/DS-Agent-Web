@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="application-name" content="DS-Agent">
+<title>DS-Agent · Workspace</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/ds-agent-icon.svg">
+<link rel="stylesheet" href="/style.css?v=28">
+</head>
+<body><div class="app">
+<aside id="sidebar" aria-label="Tasks"><div class="brand"><img src="/ds-agent-logo.png" alt="DS-Agent" width="144" height="48"><button id="closeNav" class="navToggle" aria-label="Close task list" title="Close task list" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#sidebar"/></svg></button></div>
+<button id="new"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg> New task</button><h2 class="caption">Tasks</h2><nav id="sessions"></nav><footer><i></i> Local workspace</footer></aside>
+<button id="shade" aria-label="Close task list"></button>
+<main>
+<header class="taskHeader">
+  <button id="openNav" class="navToggle" aria-label="Open task list" title="Open task list" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#sidebar"/></svg></button>
+  <h1 id="heading">New task</h1>
+  <div class="stageSwitch" role="group" aria-label="Task stages">
+    <button id="dataTab" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#data"/></svg>Data</button>
+    <button id="expTab" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#experiment"/></svg>Experiments</button>
+    <label class="runPicker"><svg class="icon" aria-hidden="true"><use href="/icons.svg#experiment"/></svg><select id="runSelect" aria-label="Experiments — select a run" hidden></select></label>
+  </div>
+</header>
+<section id="dataPanel" class="empty" aria-label="Data"><div id="scroll"><div class="column"><div id="stream" aria-live="polite"></div></div></div>
+<div id="dock" class="column"><div id="welcome"><img src="/signal.svg" width="250" height="80" alt=""><h2>What would you like to find out?</h2></div>
+<div id="compose"><div id="pending"></div><textarea id="message" rows="1" aria-label="Dataset and task description" placeholder="Describe your data and what you want to achieve…"></textarea><div class="composebar"><button id="attach" title="Attach data files"><svg class="icon" aria-hidden="true"><use href="/icons.svg#attach"/></svg> Add files</button><input id="files" type="file" multiple hidden><select class="piModel" id="dataModel" aria-label="Data agent model"></select><span id="uploading" role="status"></span><button id="stop" hidden aria-label="Stop generating" title="Stop generating"><svg class="icon" aria-hidden="true"><use href="/icons.svg#stop"/></svg></button><button id="send" aria-label="Send message" title="Send (⌘ / Ctrl + Enter)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#send"/></svg></button></div></div>
+</div></section>
+<section id="expPanel" hidden aria-label="Experiments">
+  <div id="expScroll">
+    <div class="column">
+      <article id="expSetup" class="msg">
+        <div class="exphead"><h2>Task description</h2><button id="newProtocol"><svg class="icon" aria-hidden="true"><use href="/icons.svg#edit"/></svg>Edit task</button></div>
+        <div id="snapshot" class="prose" hidden></div>
+        <p id="gate" class="hint" role="status"></p>
+      </article>
+      <div id="runPanel" hidden>
+        <div class="runContext">
+          <select id="attemptSelect" aria-label="Experiment attempt" hidden></select>
+          <span id="runState"></span>
+          <details id="runBrief"><summary>Task description</summary><div id="runBriefText" class="prose"></div></details>
+        </div>
+        <div id="experimentThread"></div>
+        <div id="retryExperimentBar" hidden>
+          <span id="retryNote" class="hint" role="status"></span>
+          <button id="resumeExperiment" class="dark" type="button" hidden><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg><span></span></button>
+          <button id="retryExperiment" type="button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#retry"/></svg> Restart from round 1</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="expDock" class="column">
+    <div id="launchBar" class="launchbar">
+      <select class="piModel" id="launchModel" aria-label="Model for new experiment"></select>
+      <label>Rounds <select id="rounds" aria-label="Number of rounds"></select></label>
+      <button id="launch" class="dark">Start experiment<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></button>
+    </div>
+    <div id="liveStrip" hidden>
+      <span id="runSpinner" aria-hidden="true"></span>
+      <span id="phase" role="status"></span>
+      <span id="runTimer" role="timer" aria-label="Elapsed time for this run" hidden></span>
+      <button id="stopExperiment" aria-label="Stop experiment" title="Stop experiment"><svg class="icon" aria-hidden="true"><use href="/icons.svg#stop"/></svg></button>
+    </div>
+    <div id="expComposer" hidden>
+      <button id="parentRef" hidden title="Remove reference"></button>
+      <textarea id="expMessage" rows="1" aria-label="Message the experiment agent" placeholder="Ask about the results or suggest changes for the next round…"></textarea>
+      <div class="composebar"><select class="piModel" id="expModel" aria-label="Experiment model"></select><button id="expSend" aria-label="Send message" title="Send (⌘ / Ctrl + Enter)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#send"/></svg></button></div>
+    </div>
+  </div>
+</section>
+<template id="experimentTurn">
+  <article class="msg me" aria-label="Your message"><div class="bubble"><small class="versionRef" hidden></small><div class="userText"></div></div></article>
+  <article class="msg assistant" aria-label="Experiment agent reply">
+    <details class="activity"><summary></summary><ol></ol></details>
+    <section class="plotCard">
+      <div class="exphead"><h3>Test metrics</h3><div class="metricTabs" aria-label="Select metric"></div><button class="retryTargets" hidden>Detect metrics again</button></div>
+      <div class="metricLead"><div class="bestScore"></div><select class="metricDirection" aria-label="Metric direction"><option value="">Choose direction</option><option value="min">Lower is better ↓</option><option value="max">Higher is better ↑</option></select></div>
+      <div class="metricChart"></div>
+      <div class="plotLegend"><span>Per round</span><span>Best so far</span></div>
+      <div class="versionTable"><table><thead><tr><th>Version</th><th>Changes</th><th class="tableTest">Test</th><th>Duration</th></tr></thead><tbody class="versionRows"></tbody></table></div>
+    </section>
+    <div class="prose answer"></div>
+  </article>
+</template></main></div>
+<div id="sessionMenu" hidden aria-label="Task actions"><button id="renameAction"><svg class="icon" aria-hidden="true"><use href="/icons.svg#edit"/></svg>Rename</button><button id="pinAction"><svg class="icon" aria-hidden="true"><use href="/icons.svg#pin"/></svg><span>Pin</span></button><button id="deleteAction"><svg class="icon" aria-hidden="true"><use href="/icons.svg#trash"/></svg><span>Delete</span></button></div>
+<dialog id="renameDialog" aria-labelledby="renameTitle"><form id="renameForm"><h2 id="renameTitle">Rename task</h2><input id="renameInput" aria-label="Task name" required maxlength="100"><div class="dialogActions"><button type="button" id="cancelRename">Cancel</button><button class="dark">Save</button></div></form></dialog>
+<dialog id="deleteDialog" aria-labelledby="deleteTitle"><h2 id="deleteTitle">Permanently delete this task?</h2><strong id="deleteName"></strong><p>This will delete the task history, drafts, uploaded files, pi logs, models and all experiment artifacts. This cannot be undone.</p><form method="dialog" class="dialogActions"><button value="cancel" autofocus>Cancel</button><button id="confirmDelete" type="button">Delete permanently</button></form></dialog>
+<dialog id="versionDrawer" closedby="any"><div class="exphead"><h2 id="drawerTitle"></h2><button id="drawerClose" aria-label="Close version details"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"/></svg></button></div><div id="drawerBody"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="/markdown-it.min.js?v=15.0.3"></script>
+<script src="/markdown.js?v=1"></script>
+<script src="/experiment.js?v=25"></script>
+<script src="/app.js?v=31"></script></body></html>

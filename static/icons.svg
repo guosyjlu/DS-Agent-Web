@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sidebar" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24">
+    <path d="M4.5 16.8A8.6 8.6 0 0 1 3 12a9 8.5 0 1 1 9 8.5c-1.6 0-3-.4-4.2-1L3 21z"/>
+  </symbol>
+  <symbol id="data" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v12a8 3.2 0 0 0 16 0V6M4 12a8 3.2 0 0 0 16 0"/>
+  </symbol>
+  <symbol id="experiment" viewBox="0 0 24 24">
+    <path d="M8.5 3h7m-6 0v6L3.6 18.2A1.8 1.8 0 0 0 5.2 21h13.6a1.8 1.8 0 0 0 1.6-2.8L14.5 9V3M7 13.5h10"/>
+  </symbol>
+  <symbol id="attach" viewBox="0 0 24 24">
+    <path d="M19.8 11 11 19.8a5.5 5.5 0 0 1-7.8-7.8l9.1-9.1a3.9 3.9 0 0 1 5.5 5.5l-9 9a2.1 2.1 0 0 1-3-3l8.1-8.1" transform="translate(1 0)"/>
+  </symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" stroke-width="2.2"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 16.3 3.7a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14.5 5.5l4 4"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 0 1 13.8-3.8L21 9m0-6v6h-6M20 14a8.2 8.2 0 0 1-13.8 3.8L3 15m0 6v-6h6"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="m4 20 6-6m4-11 7 7-3 .5-5 5-.2 3.5-8-8 3.5-.2 5-5z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+</svg>

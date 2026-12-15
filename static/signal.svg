@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 90">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#17171c" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#252334"/>
+      <stop offset=".65" stop-color="#5448b4"/>
+      <stop offset="1" stop-color="#655ad0" stop-opacity="0"/>
+    </linearGradient>
+    <path id="wave" d="M0 52C52 52 68 3 108 28S150 82 185 55 222 28 280 35"/>
+  </defs>
+  <g fill="none" stroke="url(#ink)" stroke-dasharray=".1 5.4" stroke-linecap="round" stroke-width="1.9">
+    <use href="#wave" transform="matrix(1 0 0 1 0 -14)"/>
+    <use href="#wave" transform="matrix(1 0 0 .88 0 -6.8)"/>
+    <use href="#wave" transform="matrix(1 0 0 .76 0 .4)"/>
+    <use href="#wave" transform="matrix(1 0 0 .64 0 7.6)"/>
+    <use href="#wave" transform="matrix(1 0 0 .52 0 14.8)"/>
+    <use href="#wave" transform="matrix(1 0 0 .40 0 22)"/>
+    <use href="#wave" transform="matrix(1 0 0 .28 0 29.2)"/>
+    <use href="#wave" transform="matrix(1 0 0 .16 0 36.4)"/>
+    <use href="#wave" transform="matrix(1 0 0 .04 0 43.6)"/>
+    <use href="#wave" transform="matrix(1 0 0 -.08 0 50.8)"/>
+    <use href="#wave" transform="matrix(1 0 0 -.20 0 58)"/>
+    <use href="#wave" transform="matrix(1 0 0 -.32 0 65.2)"/>
+    <use href="#wave" transform="matrix(1 0 0 -.44 0 72.4)"/>
+    <use href="#wave" transform="matrix(1 0 0 -.56 0 79.6)"/>
+  </g>
+</svg>
